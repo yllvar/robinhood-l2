@@ -1,0 +1,29 @@
+[Unit]
+Description=Robinhood L2 Arbitrage Bot
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/robinhood-l2
+Environment="PYTHONUNBUFFERED=1"
+Environment="PATH=/opt/robinhood-l2/.venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+
+# Run bot in monitor-only mode (no --execute flag)
+ExecStart=/opt/robinhood-l2/.venv/bin/python /opt/robinhood-l2/main.py --auto
+
+# Logging
+StandardOutput=append:/var/log/robinhood-l2/bot.log
+StandardError=append:/var/log/robinhood-l2/bot.log
+
+# Restart policy
+Restart=always
+RestartSec=10
+StartLimitInterval=60s
+StartLimitBurst=3
+
+# Security (basic)
+NoNewPrivileges=false
+
+[Install]
+WantedBy=multi-user.target

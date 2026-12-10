@@ -1,0 +1,27 @@
+[Unit]
+Description=Robinhood L2 Flash Swap Arbitrage Executor
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/robinhood-l2
+Environment="PYTHONUNBUFFERED=1"
+Environment="PATH=/opt/robinhood-l2/.venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+
+# Run flash swap bot in monitor mode (execution requires manual trigger with --execute)
+# This service runs the bot that CAN execute flash swaps (unlike main.py)
+ExecStart=/opt/robinhood-l2/.venv/bin/python /opt/robinhood-l2/deploy/vps/bot_integration.py
+
+# Logging
+StandardOutput=append:/var/log/robinhood-l2/executor.log
+StandardError=append:/var/log/robinhood-l2/executor.log
+
+# Restart policy
+Restart=always
+RestartSec=10
+StartLimitInterval=60s
+StartLimitBurst=3
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,28 @@
+/var/log/robinhood-l2/bot.log {
+    # Rotate daily
+    daily
+    
+    # Keep 7 days of logs
+    rotate 7
+    
+    # Compress old logs
+    compress
+    
+    # Don't error if log is missing
+    missingok
+    
+    # Don't rotate empty logs
+    notifempty
+    
+    # Create new log with same permissions
+    create 0644 root root
+    
+    # Truncate in place (don't copy/truncate)
+    copytruncate
+    
+    # Run post-rotate script
+    lastaction
+        # Signal the bot that logs rotated (optional)
+        /usr/bin/systemctl reload-or-restart robinhood-l2 2>/dev/null || true
+    endscript
+}
